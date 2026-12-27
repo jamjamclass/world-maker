@@ -65,6 +65,7 @@ export class World{
     // 눕기: 처음 불러온 물건은 바로 누워 있고, 골랐을 때는 스르르 눕는다
     if(act==='lie'&&i.mx){if(!i.lie){i.lie=lie(i);i.clips=[...i.clips,i.lie.clip];}i.z=i.lie.z;if(i.act===undefined)i.lk=1;}else i.z=i.item.z;
     if(i.mx&&i.act!==act){i.act=act;this.playClip(i,act==='still'?(i.item.a.includes('walk')?'walk':i.item.a[0]):act);i.fixed=act==='still';if(i.fixed)i.mx.setTime(.35);}
+    if(d.k==='crab')i.body.rotation.y=(d.fx==='go'||d.fx==='round')&&act!=='still'?Math.PI/2:0;   // 꽃게는 옆으로 걷는다
     i.speed=SPEED[act]||1.5;if(this.sel===i)this.fit(i);
     if(i.fxn!==d.fx){if(i.fxn!==undefined)i.t0=this.t;else i.t0=0;i.fxn=d.fx||null;}
     if(d.fx==='sparkle'&&!i.sp)this.sparkle(i);if(i.sp)i.sp.visible=d.fx==='sparkle';
@@ -73,7 +74,7 @@ export class World{
     if(i.say!==(d.say||'')){i.say=d.say||'';if(i.bub){this.S.remove(i.bub);i.bub.material.map.dispose();i.bub.material.dispose();i.bub=null;}if(i.say){i.bub=this.bubble(i.say);if(this.items.has(d.id))this.S.add(i.bub);}}
   }
   playClip(i,name,once){
-    const c=i.clips.find(c=>c.name===name);if(!c){i.mx.stopAllAction();return;}
+    const c=i.clips.find(c=>c.name===name);if(!c){i.mx.stopAllAction();i.cur=null;return;}
     const a=i.mx.clipAction(c);if(i.cur===a&&!once)return;const old=i.cur;a.reset();a.enabled=true;
     if(name==='fall'||once){a.setLoop(T.LoopOnce);a.clampWhenFinished=true;}else a.setLoop(T.LoopRepeat);
     a.play();if(old&&old!==a){old.fadeOut(.2);a.fadeIn(.2);}i.cur=a;
@@ -160,7 +161,7 @@ export class World{
   }
   land(i){i.pop=1;}
   // 플레이 중에 누르면 반응한다
-  poke(i){i.hop=1;if(i.mx&&!i.fixed&&i.act!=='lie'){const a=['wave','roar','dance','jump','swimfast'].find(a=>i.item.a.includes(a)&&a!==i.act);if(a)this.playClip(i,a,true);}}
+  poke(i){i.hop=1;if(i.mx&&!i.fixed&&i.act!=='lie'){const a=['puff','wave','roar','dance','jump','swimfast'].find(a=>i.item.a.includes(a)&&a!==i.act);if(a)this.playClip(i,a,true);}}
   toScreen(v){const r=this.cv.getBoundingClientRect(),p=v.clone().project(this.C);return{x:r.left+(p.x+1)/2*r.width,y:r.top+(1-p.y)/2*r.height,ok:p.z<1};}
   anchor(i){const v=V();i.root.getWorldPosition(v);v.y+=i.z[1]*(i.d.s||1)+(i.bub?i.bub.scale.y+.2:0);return this.toScreen(v);}
   // ---------- 플레이 ----------
@@ -197,7 +198,7 @@ export class World{
       const zz=i.z,ss=i.d.s||1;this.sph.center.copy(i.root.position);this.sph.center.y+=zz[1]*ss/2;this.sph.radius=Math.hypot(...zz)*ss*.75+(i.d.fx==='round'?zz[2]*1.5*ss+4:i.d.fx==='go'?6*ss:1.5)+(low?0:4)+(i.jet?.visible?8*ss:0);
       const vis=i.root.visible=this.fru.intersectsSphere(this.sph);if(low&&vis){if(!i.blob)this.blob(i);i.blob.scale.set(i.z[0]*1.25+.2,1,i.z[2]*1.25+.2);i.blob.visible=!i.d.wallOn&&!i.item.wall&&!i.model.userData.tick;i.blob.position.set(i.fx.position.x,(-(i.d.e||0)+.03)/ss,i.fx.position.z);}else if(i.blob)i.blob.visible=false;
       if(i.mx&&!i.fixed){i.acc=(i.acc||0)+dt;if(vis&&(!half||(this.fc+i.d.id)%2===0)){i.mx.update(i.acc);i.acc=0;}}
-      if(vis){i.model.userData.tick?.(t+i.ph,this.P,half);if(i.jet?.visible)i.jet.userData.tick(t+i.ph,this.P,half,i);}
+      if(vis){i.model.userData.tick?.(t+i.ph,this.P,half,i);if(i.jet?.visible)i.jet.userData.tick(t+i.ph,this.P,half,i);}
       const f=i.d.fx||'none';applyFx(f,i.fx,f==='round'||f==='go'||f==='spin'?t-i.t0:t+i.ph,i);
       if(i.lie){const to=i.act==='lie'?1:0;if(i.lk!==to||i.lkd!==to){i.lk=to?Math.min(1,i.lk+dt*2):Math.max(0,i.lk-dt*2);i.lkd=i.lk;const e=T.MathUtils.smoothstep(i.lk,0,1);i.lay.quaternion.identity().slerp(i.lie.q,e);i.lay.position.copy(i.lie.p).multiplyScalar(e);}}
       if(i.pop>0){i.pop=Math.max(0,i.pop-dt*3.2);const q=Math.sin((1-i.pop)*Math.PI*3)*i.pop*.16;i.fx.scale.y*=1-q;i.fx.scale.x*=1+q*.6;i.fx.scale.z*=1+q*.6;}

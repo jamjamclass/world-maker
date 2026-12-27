@@ -48,7 +48,7 @@
 [
 "thing",
 "물건",
-"sofa"
+"chestsea"
 ],
 [
 "museum",
@@ -181,6 +181,38 @@
 "src": "tripo"
 },
 {
+"k": "egg",
+"c": "dino",
+"ko": "공룡 알",
+"h": 1.0,
+"a": [],
+"src": "tools/dinoprop.py"
+},
+{
+"k": "nest",
+"c": "dino",
+"ko": "알 둥지",
+"h": 1.2,
+"a": [],
+"src": "tools/dinoprop.py"
+},
+{
+"k": "bone",
+"c": "dino",
+"ko": "공룡 뼈",
+"h": 0.6,
+"a": [],
+"src": "tools/dinoprop.py"
+},
+{
+"k": "fossil",
+"c": "dino",
+"ko": "뼈 화석",
+"h": 2.2,
+"a": [],
+"src": "tools/dinoprop.py"
+},
+{
 "k": "dog",
 "c": "animal",
 "ko": "강아지",
@@ -222,6 +254,22 @@
 "idle",
 "jump",
 "eat",
+"lie"
+],
+"src": "tripo"
+},
+{
+"k": "fox",
+"c": "animal",
+"ko": "여우",
+"h": 1.25,
+"a": [
+"walk",
+"run",
+"idle",
+"jump",
+"eat",
+"sit",
 "lie"
 ],
 "src": "tripo"
@@ -273,6 +321,23 @@
 "src": "tripo"
 },
 {
+"k": "tiger",
+"c": "animal",
+"ko": "호랑이",
+"h": 1.3,
+"a": [
+"walk",
+"run",
+"idle",
+"jump",
+"roar",
+"eat",
+"sit",
+"lie"
+],
+"src": "tripo"
+},
+{
 "k": "elephant",
 "c": "animal",
 "ko": "코끼리",
@@ -283,6 +348,21 @@
 "idle",
 "jump",
 "roar",
+"eat",
+"lie"
+],
+"src": "tripo"
+},
+{
+"k": "giraffe",
+"c": "animal",
+"ko": "기린",
+"h": 3.4,
+"a": [
+"walk",
+"run",
+"idle",
+"jump",
 "eat",
 "lie"
 ],
@@ -300,6 +380,24 @@
 "jump",
 "wave",
 "lie"
+],
+"src": "tripo"
+},
+{
+"k": "parrot",
+"c": "animal",
+"ko": "앵무새",
+"h": 1.0,
+"a": [
+"idle",
+"walk",
+"run",
+"fly",
+"flyfast",
+"jump",
+"eat",
+"dance",
+"wave"
 ],
 "src": "tripo"
 },
@@ -376,6 +474,36 @@
 "y": 1.2
 },
 {
+"k": "puffer",
+"c": "sea",
+"ko": "복어",
+"h": 0.85,
+"y": 1.1,
+"a": [
+"swim",
+"swimfast",
+"puff",
+"dance"
+],
+"src": "tripo"
+},
+{
+"k": "crab",
+"c": "sea",
+"ko": "꽃게",
+"h": 0.8,
+"a": [
+"idle",
+"walk",
+"run",
+"jump",
+"dance",
+"wave",
+"clap"
+],
+"src": "tripo"
+},
+{
 "k": "submarine",
 "c": "sea",
 "ko": "잠수함",
@@ -389,28 +517,6 @@
 "y": 1
 },
 {
-"k": "diver",
-"c": "sea",
-"ko": "잠수부",
-"h": 1.85,
-"a": [
-"swim",
-"swimfast",
-"idle",
-"walk",
-"run",
-"jump",
-"wave",
-"dance",
-"bow",
-"clap",
-"cheer",
-"sit",
-"lie"
-],
-"src": "tripo"
-},
-{
 "k": "coral",
 "c": "sea",
 "ko": "산호",
@@ -419,12 +525,21 @@
 "src": "tripo"
 },
 {
-"k": "chestsea",
+"k": "starfish",
 "c": "sea",
-"ko": "보물 상자",
-"h": 1.2,
-"a": [],
-"src": "tripo"
+"ko": "불가사리",
+"h": 0.2,
+"a": []
+},
+{
+"k": "clam",
+"c": "sea",
+"ko": "진주조개",
+"h": 1.0,
+"a": [
+"idle",
+"open"
+]
 },
 {
 "k": "king",
@@ -587,6 +702,28 @@
 "src": "tripo"
 },
 {
+"k": "diver",
+"c": "people",
+"ko": "잠수부",
+"h": 1.85,
+"a": [
+"swim",
+"swimfast",
+"idle",
+"walk",
+"run",
+"jump",
+"wave",
+"dance",
+"bow",
+"clap",
+"cheer",
+"sit",
+"lie"
+],
+"src": "tripo"
+},
+{
 "k": "knight",
 "c": "people",
 "ko": "기사",
@@ -647,28 +784,6 @@
 ],
 "src": "xGYmeDpfTu",
 "title": "Ninja"
-},
-{
-"k": "alien",
-"c": "people",
-"ko": "외계인",
-"h": 1.4,
-"a": [
-"fall",
-"hide",
-"ouch",
-"idle",
-"jump",
-"no",
-"punch",
-"run",
-"walk",
-"wave",
-"yes",
-"lie"
-],
-"src": "RRliSQBP7r",
-"title": "Alien"
 },
 {
 "k": "tree",
@@ -747,6 +862,14 @@
 "src": "tripo"
 },
 {
+"k": "mushroom",
+"c": "nature",
+"ko": "버섯",
+"h": 1,
+"a": [],
+"src": "tripo"
+},
+{
 "k": "cloud",
 "c": "nature",
 "ko": "구름",
@@ -755,6 +878,14 @@
 "src": "P1cMV8qtN2",
 "title": "Cloud",
 "y": 5
+},
+{
+"k": "rainbow",
+"c": "nature",
+"ko": "무지개",
+"h": 4,
+"a": [],
+"src": "tripo"
 },
 {
 "k": "rocket",
@@ -769,6 +900,48 @@
 "c": "space",
 "ko": "우주인",
 "h": 1.7,
+"a": [
+"idle",
+"walk",
+"run",
+"jump",
+"wave",
+"dance",
+"bow",
+"clap",
+"cheer",
+"sit",
+"lie"
+],
+"src": "tripo"
+},
+{
+"k": "alien",
+"c": "space",
+"ko": "외계인",
+"h": 1.4,
+"a": [
+"fall",
+"hide",
+"ouch",
+"idle",
+"jump",
+"no",
+"punch",
+"run",
+"walk",
+"wave",
+"yes",
+"lie"
+],
+"src": "RRliSQBP7r",
+"title": "Alien"
+},
+{
+"k": "rockmon",
+"c": "space",
+"ko": "우주 괴물",
+"h": 2.6,
 "a": [
 "idle",
 "walk",
@@ -865,6 +1038,15 @@
 "title": "Geodesic Dome"
 },
 {
+"k": "meteor",
+"c": "space",
+"ko": "별똥별",
+"h": 2.1,
+"a": [],
+"y": 2,
+"src": "js/effects.js"
+},
+{
 "k": "santa",
 "c": "winter",
 "ko": "산타 할아버지",
@@ -936,6 +1118,43 @@
 "src": "tripo"
 },
 {
+"k": "cookie",
+"c": "winter",
+"ko": "쿠키 사람",
+"h": 1.3,
+"a": [
+"idle",
+"walk",
+"run",
+"jump",
+"wave",
+"dance",
+"bow",
+"clap",
+"cheer",
+"sit",
+"lie"
+],
+"src": "tripo"
+},
+{
+"k": "polarbear",
+"c": "winter",
+"ko": "북극곰",
+"h": 1.15,
+"a": [
+"walk",
+"run",
+"idle",
+"jump",
+"roar",
+"eat",
+"sit",
+"lie"
+],
+"src": "tripo"
+},
+{
 "k": "yeti",
 "c": "winter",
 "ko": "설인",
@@ -956,6 +1175,30 @@
 ],
 "src": "ceRHrn8HHE",
 "title": "Yeti"
+},
+{
+"k": "igloo",
+"c": "winter",
+"ko": "이글루",
+"h": 2,
+"a": [],
+"src": "tripo"
+},
+{
+"k": "candycane",
+"c": "winter",
+"ko": "지팡이 사탕",
+"h": 2.2,
+"a": [],
+"src": "tripo"
+},
+{
+"k": "giftsack",
+"c": "winter",
+"ko": "선물 보따리",
+"h": 1.5,
+"a": [],
+"src": "tripo"
 },
 {
 "k": "house",
@@ -1007,19 +1250,17 @@
 "k": "castle",
 "c": "house",
 "ko": "뾰족 성",
-"h": 7.0,
+"h": 7.6,
 "a": [],
-"src": "CE2Mn7lh6A",
-"title": "Temple"
+"src": "tools/castleprop.py"
 },
 {
 "k": "fort",
 "c": "house",
 "ko": "큰 성",
-"h": 6.0,
+"h": 7.6,
 "a": [],
-"src": "3r6gq3ow6O",
-"title": "Castle Fortress"
+"src": "tools/castleprop.py"
 },
 {
 "k": "tent",
@@ -1194,29 +1435,25 @@
 "k": "pizza",
 "c": "thing",
 "ko": "피자",
-"h": 0.3,
+"h": 0.19,
 "a": [],
-"src": "XmmG0uImLL",
-"title": "Pizza",
-"w": 1.6
+"src": "tripo"
 },
 {
-"k": "bed",
+"k": "burger",
 "c": "thing",
-"ko": "침대",
-"h": 1.0,
+"ko": "햄버거",
+"h": 0.9,
 "a": [],
-"src": "ianC28eMOF",
-"title": "Bed Single"
+"src": "tripo"
 },
 {
-"k": "sofa",
+"k": "chicken",
 "c": "thing",
-"ko": "소파",
-"h": 1.0,
+"ko": "치킨",
+"h": 0.75,
 "a": [],
-"src": "lmePppSu8a",
-"title": "Sofa"
+"src": "tripo"
 },
 {
 "k": "chair",
@@ -1289,6 +1526,14 @@
 "a": [],
 "src": "cILuaO115Y",
 "title": "Bell"
+},
+{
+"k": "chestsea",
+"c": "thing",
+"ko": "보물 상자",
+"h": 1.2,
+"a": [],
+"src": "tripo"
 },
 {
 "k": "pedestal",
@@ -1380,13 +1625,6 @@
 "k": "carpet",
 "c": "museum",
 "ko": "빨간 카펫",
-"h": 1,
-"a": []
-},
-{
-"k": "spot",
-"c": "museum",
-"ko": "조명",
 "h": 1,
 "a": []
 },
