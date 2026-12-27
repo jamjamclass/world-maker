@@ -164,7 +164,7 @@ const DOORS=[['grass','left:13.564%;top:36.914%;width:15.914%;height:56.152%','l
 ['space','left:56.993%;top:39.355%;width:13.359%;height:50.781%','left:21.317%;top:10.577%;width:57.994%;height:66.346%;--bs:1290.73% 296.81%;--bp:64.866% 67.452%','left:11.912%;top:83.654%;width:72.100%;height:15.769%;--bs:1038.19% 1248.78%;--bp:64.828% 88.960%','#c79bff'],
 ['snow','left:70.519%;top:38.379%;width:15.495%;height:55.176%','left:22.432%;top:11.858%;width:48.378%;height:66.549%;--bs:1333.99% 272.34%;--bp:79.992% 70.988%','left:8.649%;top:81.416%;width:64.865%;height:18.230%;--bs:994.94% 994.17%;--bp:79.889% 92.617%','#d9f1ff']];
 function home(){
-  const h=$('#home');h.innerHTML=`<div class="hs"><h1 class="sr">3D 세상 만들기</h1>${DOORS.map(([k,a,b,c,g])=>`<button data-p="${k}" aria-label="${PLACES[k]}" style="${a};--g:${g}"><i style="${b}"><u></u></i><s style="${c}"></s></button>`).join('')}</div><footer>© 2026 잼잼클래쓰 · JamJamClass</footer>`;
+  const h=$('#home');h.innerHTML=`<div class="hs"><h1 class="sr">3D 세상 만들기</h1>${DOORS.map(([k,a,b,c,g])=>`<button data-p="${k}" aria-label="${PLACES[k]}" style="${a};--g:${g}"><i style="${b}"><u></u></i><s style="${c}"></s></button>`).join('')}</div><div class="jjSet tr lt"><span class="jjTxt"><span class="jjCopy">©</span>2026 잼잼클래쓰 · JamJamClass</span><a class="jjTube" href="https://www.youtube.com/@jamjamclass" target="_blank" rel="noopener" title="잼잼클래쓰 유튜브" aria-label="잼잼클래쓰 유튜브 (새 탭)"></a></div>`;
   delete h.dataset.go;
   // 문을 누르면 그 문이 켜진 채로 세상을 준비하고, 다 되면 첫 화면이 스르르 걷힌다. 오래 걸리면 먼저 걷고 불러오는 중이라고 알린다
   h.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{if(h.dataset.go)return;h.dataset.go=1;b.classList.add('on');
